@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KGF DRAGO | FREE FIRE MAX TOURNAMENT</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e1a 0%, #0c1020 100%);
+            font-family: 'Inter', sans-serif;
+            color: #eef2ff;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        /* Header */
+        .tournament-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, rgba(15, 19, 34, 0.95), rgba(11, 15, 26, 0.95));
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 1.2rem 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .title-section h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF6B35, #F7931E);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .title-section p {
+            color: #8e9ac0;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .channel-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .channel-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(23, 28, 44, 0.9);
+            padding: 0.7rem 1.4rem;
+            border-radius: 48px;
+            font-weight: 600;
+            text-decoration: none;
+            color: #eef2ff;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(42, 49, 72, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .channel-btn.youtube:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(204,0,0,0.3);
+        }
+
+        .channel-btn.discord:hover {
+            background: #5865f2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(88,101,242,0.3);
+        }
+
+        /* Action Buttons */
+        .action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-btn, .admin-panel-btn {
+            background: linear-gradient(135deg, rgba(23, 28, 44, 0.9), rgba(15, 19, 34, 0.9));
+            border: 1px solid rgba(255, 107, 53, 0.5);
+            color: #eef2ff;
+            padding: 10px 24px;
+            border-radius: 48px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .about-btn:hover, .admin-panel-btn:hover {
+            background: linear-gradient(135deg, #FF6B35, #F7931E);
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,107,53,0.4);
+        }
+
+        /* Leaderboard */
+        .leaderboard-card {
+            background: linear-gradient(135deg, rgba(15, 19, 34, 0.95), rgba(11, 15, 26, 0.95));
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            overflow-x: auto;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            margin-bottom: 2rem;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        .leaderboard-table th {
+            text-align: left;
+            padding: 1.2rem 1rem;
+            background: linear-gradient(135deg, rgba(11, 15, 24, 0.8), rgba(15, 19, 34, 0.8));
+            color: #FF6B35;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #FF6B35;
+        }
+
+        .leaderboard-table td {
+            padding: 1rem 1rem;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+            vertical-align: middle;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .leaderboard-table tr:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .rank-cell {
+            font-weight: 800;
+            width: 70px;
+            font-size: 1.1rem;
+        }
+
+        .team-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .team-logo-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #1a1f30, #0f1322);
+            border: 2px solid #FF6B35;
+            transition: transform 0.2s;
+        }
+
+        .team-name-text {
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-badge {
+            background: linear-gradient(135deg, rgba(26, 31, 48, 0.9), rgba(15, 19, 34, 0.9));
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-block;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .pool-badge {
+            background: linear-gradient(135deg, #2a3150, #1f253c);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Team Profile Modal - FIXED DESIGN */
+        .team-profile-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-card-fixed {
+            background: linear-gradient(135deg, #0f1322, #0b0f1a);
+            width: 90%;
+            max-width: 580px;
+            border-radius: 2rem;
+            overflow: hidden;
+            animation: slideUp 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255, 107, 53, 0.5);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(60px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .profile-banner-fixed {
+            position: relative;
+            height: 140px;
+            background: linear-gradient(135deg, #FF6B35, #F7931E, #FF8C42);
+            overflow: hidden;
+        }
+
+        .profile-banner-fixed::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, rgba(255,107,53,0.5) 100%);
+            animation: bannerMoveFixed 12s ease-in-out infinite;
+        }
+
+        @keyframes bannerMoveFixed {
+            0%, 100% { transform: translate(0%, 0%) scale(1); opacity: 0.6; }
+            50% { transform: translate(5%, 5%) scale(1.15); opacity: 1; }
+        }
+
+        .banner-overlay-fixed {
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(to top, #0f1322, transparent);
+            backdrop-filter: blur(12px);
+            z-index: 2;
+        }
+
+        .logo-wrapper-fixed {
+            position: absolute;
+            bottom: -45px;
+            left: 28px;
+            z-index: 10;
+        }
+
+        .team-logo-fixed {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 4px solid #FF6B35;
+            background: #0f1322;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .profile-content-fixed {
+            padding: 55px 1.8rem 1.8rem 1.8rem;
+        }
+
+        .team-name-fixed {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF6B35, #F7931E);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .team-pool-fixed {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.2);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #FF6B35;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Stats Grid - EXACT 3 COLUMN */
+        .stats-grid-fixed {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+
+        .stat-card-fixed {
+            background: rgba(255, 107, 53, 0.08);
+            border-radius: 1rem;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            transition: all 0.2s;
+        }
+
+        .stat-card-fixed:hover {
+            background: rgba(255, 107, 53, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .stat-number-fixed {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #FF6B35;
+            letter-spacing: 1px;
+        }
+
+        .stat-label-fixed {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #9aa4c9;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        /* Info Rows - EXACT STYLING */
+        .info-rows-fixed {
+            margin: 1.2rem 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+        }
+
+        .info-row-fixed {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.15);
+        }
+
+        .info-row-fixed:last-child {
+            border-bottom: none;
+        }
+
+        .info-label-fixed {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #b0b9e0;
+        }
+
+        .info-value-fixed {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #FF6B35;
+        }
+
+        /* Description Box */
+        .description-fixed {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 3px solid #FF6B35;
+        }
+
+        .description-text-fixed {
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #cbd5ff;
+        }
+
+        .close-profile-fixed {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 25;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-profile-fixed:hover {
+            background: #FF6B35;
+            transform: rotate(90deg);
+        }
+
+        /* About Modal */
+        .about-modal-advanced {
+            max-width: 1200px;
+            width: 95%;
+            background: linear-gradient(135deg, #0f1322, #0b0f1a);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.4);
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .about-header {
+            background: linear-gradient(135deg, #FF6B35, #F7931E);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .about-header h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .about-header p {
+            color: rgba(255,255,255,0.9);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .about-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            padding: 2rem;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .about-stat-card {
+            text-align: center;
+            padding: 1.2rem;
+            background: rgba(255,107,53,0.1);
+            border-radius: 1rem;
+            border: 1px solid rgba(255,107,53,0.3);
+        }
+
+        .about-stat-number {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #FF6B35;
+        }
+
+        .about-stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #b0b9e0;
+            margin-top: 5px;
+        }
+
+        .pools-advanced-container {
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #FF6B35;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #FF6B35;
+            padding-left: 1rem;
+        }
+
+        .pools-grid-advanced {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .pool-card-premium {
+            background: rgba(255,107,53,0.08);
+            border-radius: 1rem;
+            padding: 1.2rem;
+            border: 1px solid rgba(255,107,53,0.25);
+        }
+
+        .pool-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #FF6B35;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .pool-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed rgba(255,107,53,0.2);
+            font-size: 0.85rem;
+        }
+
+        .rules-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .rule-block {
+            background: rgba(0,0,0,0.3);
+            border-radius: 1rem;
+            padding: 1.2rem;
+            border-left: 3px solid #FF6B35;
+        }
+
+        .rule-block h4 {
+            color: #FF6B35;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .rule-block li {
+            padding: 0.4rem 0;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scoring-system {
+            background: rgba(255,107,53,0.1);
+            border-radius: 1rem;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .apply-button-large {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF6B35, #F7931E);
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            background: linear-gradient(135deg, rgba(15, 19, 34, 0.8), rgba(11, 15, 26, 0.8));
+            border-radius: 1rem;
+        }
+
+        .footer p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8e9ac0;
+        }
+
+        .footer a {
+            color: #FF6B35;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Admin Panel */
+        .admin-modal-container { max-width: 1300px; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #FF6B35; text-transform: uppercase; font-size: 0.7rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; background: #0b0f18; border: 1px solid #2a3150; padding: 10px 14px; border-radius: 10px; color: white; }
+        .team-admin-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #0b0f18; margin-bottom: 8px; border-radius: 12px; flex-wrap: wrap; gap: 10px; }
+        .action-btn { background: #222a40; border: none; padding: 6px 14px; border-radius: 30px; color: white; cursor: pointer; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }
+        .action-btn:hover { background: #FF6B35; }
+        .danger-btn { background: #772e2e; }
+        .success-btn { background: #2a5f6b; }
+        .login-area { max-width: 350px; margin: 0 auto; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(15px); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-container { background: #0f1322; border-radius: 1.5rem; border: 1px solid #FF6B35; overflow: auto; }
+        @media (max-width: 768px) { body { padding: 1rem; } .about-stats-grid { grid-template-columns: repeat(2,1fr); } .stats-grid-fixed { gap: 0.5rem; } .stat-number-fixed { font-size: 1.3rem; } .team-name-fixed { font-size: 1.2rem; } .logo-wrapper-fixed { left: 15px; bottom: -35px; } .team-logo-fixed { width: 70px; height: 70px; } .profile-content-fixed { padding: 45px 1rem 1rem 1rem; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="tournament-header">
+        <div class="title-section">
+            <h1><i class="fas fa-fire" style="color:#FF6B35;"></i> KGF DRAGO ESPORTS</h1>
+            <p>FREE FIRE MAX • OFFICIAL TOURNAMENT • SEASON 1 • MOBILE ONLY</p>
+        </div>
+        <div class="channel-buttons">
+            <a href="https://youtube.com/@kgfdragolive" target="_blank" class="channel-btn youtube"><i class="fab fa-youtube"></i> YOUTUBE</a>
+            <a href="https://dsc.gg/kgf-drago-official" target="_blank" class="channel-btn discord"><i class="fab fa-discord"></i> DISCORD</a>
+        </div>
+    </div>
+
+    <div class="action-row">
+        <button id="aboutUsBtn" class="about-btn"><i class="fas fa-info-circle"></i> ABOUT TOURNAMENT</button>
+        <button id="openAdminBtn" class="admin-panel-btn"><i class="fas fa-lock"></i> ADMIN PANEL</button>
+    </div>
+
+    <div class="leaderboard-card">
+        <table class="leaderboard-table" id="leaderboardTable">
+            <thead><tr><th>RANK</th><th>TEAM</th><th>POOL</th><th>KILLS</th><th>SCORE</th><th>POINTS</th></thead>
+            <tbody id="leaderboardBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Team Profile Modal - FIXED DESIGN -->
+<div id="teamProfileModal" class="team-profile-modal">
+    <div class="profile-card-fixed" id="profileCardFixed"></div>
+</div>
+
+<!-- About Modal -->
+<div id="aboutModal" class="modal-overlay" style="display:none;">
+    <div class="about-modal-advanced">
+        <div class="about-header">
+            <h2><i class="fas fa-trophy"></i> KGF DRAGO TOURNAMENT</h2>
+            <p>OFFICIAL FREE FIRE MAX ESPORTS EVENT</p>
+        </div>
+        <div class="about-stats-grid">
+            <div class="about-stat-card"><div class="about-stat-number">₹5,000</div><div class="about-stat-label">PRIZE POOL</div></div>
+            <div class="about-stat-card"><div class="about-stat-number">48</div><div class="about-stat-label">TEAMS</div></div>
+            <div class="about-stat-card"><div class="about-stat-number">4</div><div class="about-stat-label">POOLS</div></div>
+            <div class="about-stat-card"><div class="about-stat-number">24</div><div class="about-stat-label">QUALIFIERS</div></div>
+        </div>
+        <div class="pools-advanced-container">
+            <div class="section-title"><i class="fas fa-layer-group"></i> TOURNAMENT POOLS STRUCTURE</div>
+            <div class="pools-grid-advanced" id="poolsAdvancedGrid"></div>
+            <div class="section-title"><i class="fas fa-gavel"></i> COMPETITION RULES</div>
+            <div class="rules-timeline">
+                <div class="rule-block"><h4><i class="fas fa-flag-checkered"></i> QUALIFICATION</h4><ul><li>• 6 MAPS PER POOL</li><li>• TOP 6 FROM EACH POOL ADVANCE</li><li>• TOTAL 24 TEAMS TO NEXT LEVEL</li></ul></div>
+                <div class="rule-block"><h4><i class="fas fa-mobile-alt"></i> PLATFORM</h4><ul><li>• FREE FIRE MAX</li><li>• MOBILE ONLY (NO PC/EMULATOR)</li><li>• ESPORTS MODE - NO SKILLS</li></ul></div>
+                <div class="rule-block"><h4><i class="fas fa-calendar"></i> SCHEDULE</h4><ul><li>• POOL STAGE: 23-26 FEB 2026</li><li>• GRAND FINALS: 28 FEB 2026</li><li>• LIVE ON YOUTUBE</li></ul></div>
+            </div>
+            <div class="scoring-system">
+                <div class="section-title" style="margin-bottom: 0.8rem;"><i class="fas fa-chart-line"></i> SCORING SYSTEM</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+                    <div><strong>PLACEMENT POINTS:</strong><br>1ST: 12 | 2ND: 9 | 3RD: 7 | 4TH: 5 | 5TH: 4 | 6TH-10TH: 2 | 11TH-12TH: 1</div>
+                    <div><strong>KILL POINTS:</strong><br>1 KILL = 1 POINT</div>
+                    <div><strong>TOTAL = PLACEMENT + KILLS</strong></div>
+                </div>
+            </div>
+            <div class="section-title"><i class="fas fa-users"></i> REGION & DETAILS</div>
+            <div style="background: rgba(255,107,53,0.05); border-radius: 1rem; padding: 1rem; margin-bottom: 1.5rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem;">
+                    <div><strong>📍 REGION:</strong> INDIA • KERALA • THIRUVANANTHAPURAM</div>
+                    <div><strong>🎮 GAME:</strong> FREE FIRE MAX</div>
+                    <div><strong>💰 ENTRY:</strong> FREE</div>
+                    <div><strong>🔫 WEAPONS:</strong> AWM • USP-2 • VSK-94</div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <a href="https://dsc.gg/kgf-drago-official" target="_blank" class="apply-button-large"><i class="fab fa-discord"></i> APPLY NOW ON DISCORD</a>
+                <p style="margin-top: 1rem; font-size: 0.7rem; text-transform: uppercase;">REGISTRATION OPEN • LIMITED SLOTS</p>
+            </div>
+        </div>
+        <div style="text-align: right; padding: 1rem 2rem 2rem;">
+            <button id="closeAboutModalBtn" style="background: rgba(255,107,53,0.2); border: 1px solid #FF6B35; padding: 8px 24px; border-radius: 40px; color: white; cursor: pointer;">CLOSE</button>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Modal -->
+<div id="adminModal" class="modal-overlay" style="display:none;">
+    <div class="modal-container admin-modal-container" style="max-width:1200px; max-height:85vh;">
+        <div class="modal-header" style="background:linear-gradient(135deg, #0b0f18, #0f1322); padding:1.2rem 1.8rem; display:flex; justify-content:space-between; border-bottom:2px solid #FF6B35;">
+            <h2 style="color:#FF6B35; text-transform:uppercase;"><i class="fas fa-user-shield"></i> ADMIN PANEL</h2>
+            <button id="closeAdminModalBtn" style="background:none; border:none; font-size:2rem; color:#fff; cursor:pointer;">&times;</button>
+        </div>
+        <div class="modal-body" style="padding:1.8rem;">
+            <div id="adminLoginSection">
+                <div class="login-area">
+                    <div class="form-group"><label>USERNAME</label><input type="text" id="adminUser" placeholder="Username"></div>
+                    <div class="form-group"><label>PASSWORD</label><input type="password" id="adminPass" placeholder="Password"></div>
+                    <button id="adminLoginBtn" style="width:100%; background:#FF6B35; padding:12px; border-radius:40px; border:none; color:white; font-weight:700; cursor:pointer;">LOGIN</button>
+                </div>
+            </div>
+            <div id="adminDashboardSection" style="display:none;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:20px;"><h3>MANAGE TEAMS</h3><button id="adminLogoutBtn" class="action-btn" style="background:#3f2b3a;">LOGOUT</button></div>
+                <div class="form-group"><label>➕ ADD TEAM</label><div style="display:flex; flex-wrap:wrap; gap:10px;"><input type="text" id="newTeamName" placeholder="TEAM NAME" style="flex:2;"><select id="newTeamPool"><option value="A">POOL A</option><option value="B">POOL B</option><option value="C">POOL C</option><option value="D">POOL D</option></select><input type="number" id="newTeamKills" placeholder="KILLS" style="width:80px;"><input type="number" id="newTeamScore" placeholder="SCORE" style="width:80px;"><input type="number" id="newTeamPoints" placeholder="POINTS" style="width:80px;"><input type="file" id="newTeamLogoFile" accept="image/*" style="width:130px;"><button id="addTeamSubmitBtn" class="action-btn success-btn">CREATE</button></div></div>
+                <div class="form-group"><label>📝 TEAM DESCRIPTION</label><textarea id="teamDescription" rows="2"></textarea><button id="updateDescBtn" class="action-btn">UPDATE SELECTED</button><select id="descTeamSelect" style="margin-top:5px; width:100%;"></select></div>
+                <div id="adminTeamsListContainer"></div>
+                <div id="adminFeedback" style="margin-top:1rem; color:#6fcf97;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p><i class="far fa-copyright"></i> 2026 IMPOSTER NETWORK. ALL RIGHTS RESERVED. | POWERED BY <a href="#">KGF DRAGO ESPORTS</a></p>
+</div>
+
+<script>
+    let teamsData = [];
+    const pools = ['A', 'B', 'C', 'D'];
+    const teamNames = ["DRAGON LEGEND", "FREE FURY", "BLAZE SQUAD", "NIGHTMARE OP", "ROYAL KILLERS", "WOLF PACK", "SHADOW HUNTERS", "ELITE STRIKERS", "THUNDER BOLT", "VORTEX ESPORTS", "PHANOX GAMING", "PREDATOR ARMY"];
+    
+    for (let p = 0; p < pools.length; p++) {
+        for (let i = 0; i < 12; i++) {
+            const nameIndex = (p * 12 + i) % teamNames.length;
+            teamsData.push({
+                id: `team_${pools[p]}_${i}`,
+                name: `${teamNames[nameIndex]} ${pools[p]}`,
+                pool: pools[p],
+                kills: Math.floor(Math.random() * 80) + 20,
+                score: Math.floor(Math.random() * 300) + 100,
+                points: Math.floor(Math.random() * 120) + 40,
+                logo: `https://placehold.co/120x120/FF6B35/white?text=${teamNames[nameIndex].substring(0,2)}`,
+                description: `${teamNames[nameIndex]} is a powerhouse team from Pool ${pools[p]} competing in KGF Drago Tournament. Known for aggressive gameplay, strategic rotations, and consistent performances. With multiple tournament victories, they are a top contender for the championship title.`
+            });
+        }
+    }
+    
+    function sortTeams() { teamsData.sort((a,b) => { if(a.points !== b.points) return b.points - a.points; if(a.score !== b.score) return b.score - a.score; return b.kills - a.kills; }); }
+    function saveToLocal() { localStorage.setItem("kgf_tournament_final_v7", JSON.stringify(teamsData)); }
+    
+    function loadFromLocal() {
+        const stored = localStorage.getItem("kgf_tournament_final_v7");
+        if(stored) { try { let parsed = JSON.parse(stored); if(Array.isArray(parsed) && parsed.length > 0) teamsData = parsed; } catch(e) {} }
+        sortTeams(); renderLeaderboard(); updateDescSelect();
+    }
+    
+    function renderLeaderboard() {
+        const tbody = document.getElementById("leaderboardBody");
+        if(!tbody) return;
+        sortTeams();
+        tbody.innerHTML = "";
+        teamsData.forEach((team, idx) => {
+            const rank = idx + 1;
+            const row = tbody.insertRow();
+            row.style.cursor = "pointer";
+            row.addEventListener("click", () => showTeamProfile(team.id));
+            row.insertCell(0).innerHTML = rank <= 3 ? `<i class="fas fa-crown" style="color:#FFD700;"></i> ${rank}` : `${rank}`;
+            row.insertCell(1).innerHTML = `<div class="team-info"><img src="${escapeHtml(team.logo)}" class="team-logo-img" onerror="this.src='https://placehold.co/60x60/FF6B35/white?text=TEAM'"> <span class="team-name-text">${escapeHtml(team.name)}</span></div>`;
+            row.insertCell(2).innerHTML = `<span class="pool-badge"><i class="fas fa-layer-group"></i> POOL ${team.pool}</span>`;
+            row.insertCell(3).innerHTML = `<span class="stat-badge"><i class="fas fa-skull"></i> ${team.kills}</span>`;
+            row.insertCell(4).innerHTML = `<span class="stat-badge">🏆 ${team.score}</span>`;
+            row.insertCell(5).innerHTML = `<span class="stat-badge" style="background:#FF6B35;">⭐ ${team.points} PTS</span>`;
+        });
+    }
+    
+    function showTeamProfile(teamId) {
+        const team = teamsData.find(t => t.id === teamId);
+        if(!team) return;
+        const rank = teamsData.findIndex(t => t.id === teamId) + 1;
+        const avgKills = Math.floor(team.kills / 6);
+        const winRate = Math.floor(Math.random() * 40) + 30;
+        const bestPlace = [1,2,3,4,5][Math.floor(Math.random() * 5)];
+        const bestPlaceSuffix = bestPlace === 1 ? "st" : bestPlace === 2 ? "nd" : bestPlace === 3 ? "rd" : "th";
+        
+        const modal = document.getElementById("teamProfileModal");
+        const profileCard = document.getElementById("profileCardFixed");
+        
+        profileCard.innerHTML = `
+            <div class="profile-banner-fixed">
+                <div class="banner-overlay-fixed"></div>
+                <div class="logo-wrapper-fixed">
+                    <img src="${escapeHtml(team.logo)}" class="team-logo-fixed" onerror="this.src='https://placehold.co/100x100/FF6B35/white?text=TEAM'">
+                </div>
+                <button class="close-profile-fixed" onclick="document.getElementById('teamProfileModal').style.display='none'"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="profile-content-fixed">
+                <div class="team-name-fixed">${escapeHtml(team.name)}</div>
+                <div class="team-pool-fixed"><i class="fas fa-layer-group"></i> POOL ${team.pool}</div>
+                
+                <div class="stats-grid-fixed">
+                    <div class="stat-card-fixed"><div class="stat-number-fixed">${team.kills}</div><div class="stat-label-fixed">TOTAL KILLS</div></div>
+                    <div class="stat-card-fixed"><div class="stat-number-fixed">${team.score}</div><div class="stat-label-fixed">TOTAL SCORE</div></div>
+                    <div class="stat-card-fixed"><div class="stat-number-fixed">${team.points}</div><div class="stat-label-fixed">TOURNAMENT POINTS</div></div>
+                </div>
+                
+                <div class="info-rows-fixed">
+                    <div class="info-row-fixed"><span class="info-label-fixed">CURRENT RANKING</span><span class="info-value-fixed">#${rank}</span></div>
+                    <div class="info-row-fixed"><span class="info-label-fixed">AVG KILLS/MATCH</span><span class="info-value-fixed">${avgKills}</span></div>
+                    <div class="info-row-fixed"><span class="info-label-fixed">WIN RATE</span><span class="info-value-fixed">${winRate}%</span></div>
+                    <div class="info-row-fixed"><span class="info-label-fixed">BEST PLACEMENT</span><span class="info-value-fixed">${bestPlace}${bestPlaceSuffix}</span></div>
+                </div>
+                
+                <div class="description-fixed">
+                    <div class="description-text-fixed"><i class="fas fa-quote-left" style="color:#FF6B35; margin-right:6px;"></i> ${escapeHtml(team.description)}</div>
+                </div>
+            </div>
+        `;
+        modal.style.display = "flex";
+    }
+    
+    function renderAdminTeamList() {
+        const container = document.getElementById("adminTeamsListContainer");
+        if(!container) return;
+        sortTeams();
+        container.innerHTML = "";
+        teamsData.forEach(team => {
+            const div = document.createElement("div");
+            div.className = "team-admin-item";
+            div.innerHTML = `<div style="display:flex; align-items:center; gap:12px;"><img src="${escapeHtml(team.logo)}" style="width:36px;height:36px;border-radius:8px;"><strong>${escapeHtml(team.name)}</strong><span>POOL ${team.pool}</span><span>K:${team.kills} S:${team.score} P:${team.points}</span></div><div><button class="action-btn edit-team-btn" data-id="${team.id}">EDIT</button><button class="action-btn upload-logo-btn" data-id="${team.id}">LOGO</button><button class="action-btn danger-btn delete-team-btn" data-id="${team.id}">DEL</button></div>`;
+            container.appendChild(div);
+        });
+        document.querySelectorAll(".edit-team-btn").forEach(btn => btn.addEventListener("click", () => openEditTeam(btn.dataset.id)));
+        document.querySelectorAll(".upload-logo-btn").forEach(btn => btn.addEventListener("click", () => uploadTeamLogo(btn.dataset.id)));
+        document.querySelectorAll(".delete-team-btn").forEach(btn => btn.addEventListener("click", () => { if(confirm("Delete team?")) { teamsData = teamsData.filter(t => t.id !== btn.dataset.id); saveToLocal(); sortTeams(); renderLeaderboard(); renderAdminTeamList(); updateDescSelect(); showFeedback("Team deleted!"); } }));
+    }
+    
+    function updateDescSelect() { const select = document.getElementById("descTeamSelect"); if(select) select.innerHTML = teamsData.map(t => `<option value="${t.id}">${t.name} (POOL ${t.pool})</option>`).join(''); }
+    
+    function openEditTeam(teamId) {
+        const team = teamsData.find(t => t.id === teamId);
+        if(!team) return;
+        const newName = prompt("Team Name:", team.name);
+        if(newName && newName.trim()) team.name = newName.trim();
+        const newPool = prompt("Pool (A/B/C/D):", team.pool);
+        if(newPool && ['A','B','C','D'].includes(newPool.toUpperCase())) team.pool = newPool.toUpperCase();
+        const newKills = prompt("Kills:", team.kills);
+        if(newKills !== null && !isNaN(parseInt(newKills))) team.kills = parseInt(newKills);
+        const newScore = prompt("Score:", team.score);
+        if(newScore !== null && !isNaN(parseInt(newScore))) team.score = parseInt(newScore);
+        const newPoints = prompt("Points:", team.points);
+        if(newPoints !== null && !isNaN(parseInt(newPoints))) team.points = parseInt(newPoints);
+        saveToLocal(); sortTeams(); renderLeaderboard(); renderAdminTeamList(); updateDescSelect(); showFeedback("Team updated!");
+    }
+    
+    function uploadTeamLogo(teamId) {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = "image/*";
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if(file) { const reader = new FileReader(); reader.onload = (ev) => { const team = teamsData.find(t => t.id === teamId); if(team) { team.logo = ev.target.result; saveToLocal(); renderLeaderboard(); renderAdminTeamList(); showFeedback("Logo updated!"); } }; reader.readAsDataURL(file); }
+        };
+        input.click();
+    }
+    
+    function addNewTeam(name, pool, kills, score, points, logoDataUrl) {
+        if(!name.trim()) return false;
+        const newId = "team_" + Date.now() + "_" + Math.random().toString(36).substr(2,6);
+        teamsData.push({ id: newId, name: name.trim(), pool: pool.toUpperCase(), kills: parseInt(kills)||0, score: parseInt(score)||0, points: parseInt(points)||0, logo: logoDataUrl || `https://placehold.co/120x120/FF6B35/white?text=${name.substring(0,2)}`, description: "New team ready to compete in KGF Drago Tournament!" });
+        saveToLocal(); sortTeams(); renderLeaderboard(); renderAdminTeamList(); updateDescSelect(); return true;
+    }
+    
+    function showFeedback(msg) { const fb = document.getElementById("adminFeedback"); if(fb) { fb.innerHTML = `<i class="fas fa-check"></i> ${msg}`; setTimeout(() => fb.innerHTML = "", 2500); } }
+    function escapeHtml(str) { if(!str) return ""; return str.replace(/[&<>]/g, function(m) { if(m === '&') return '&amp;'; if(m === '<') return '&lt;'; if(m === '>') return '&gt;'; return m; }); }
+    
+    function renderPoolsAdvanced() {
+        const container = document.getElementById("poolsAdvancedGrid");
+        if(!container) return;
+        const poolStats = {};
+        pools.forEach(p => { poolStats[p] = { count: 0, avgPoints: 0, topTeams: [] }; });
+        teamsData.forEach(t => { if(poolStats[t.pool]) poolStats[t.pool].count++; });
+        pools.forEach(p => { const poolTeams = teamsData.filter(t => t.pool === p).sort((a,b) => b.points - a.points); const avgPoints = poolTeams.length ? Math.round(poolTeams.reduce((sum, t) => sum + t.points, 0) / poolTeams.length) : 0; poolStats[p].avgPoints = avgPoints; poolStats[p].topTeams = poolTeams.slice(0, 3).map(t => t.name.split(' ')[0]); });
+        container.innerHTML = pools.map(pool => `<div class="pool-card-premium"><div class="pool-title"><i class="fas fa-users"></i> POOL ${pool}</div><div class="pool-detail"><span>TEAMS</span><span><strong>${poolStats[pool].count}</strong> / 12</span></div><div class="pool-detail"><span>AVG POINTS</span><span>${poolStats[pool].avgPoints}</span></div><div class="pool-detail"><span>TOP TEAMS</span><span>${poolStats[pool].topTeams.join(', ') || '—'}</span></div><div class="pool-detail"><span>QUALIFICATION</span><span>TOP 6 ADVANCE</span></div></div>`).join('');
+    }
+    
+    // Modal Controls
+    const aboutModal = document.getElementById("aboutModal");
+    const aboutBtn = document.getElementById("aboutUsBtn");
+    aboutBtn.onclick = () => { renderPoolsAdvanced(); aboutModal.style.display = "flex"; };
+    document.getElementById("closeAboutModalBtn").onclick = () => aboutModal.style.display = "none";
+    
+    const adminModal = document.getElementById("adminModal");
+    const openAdmin = document.getElementById("openAdminBtn");
+    openAdmin.onclick = () => adminModal.style.display = "flex";
+    document.getElementById("closeAdminModalBtn").onclick = () => adminModal.style.display = "none";
+    window.onclick = (e) => { if(e.target === aboutModal) aboutModal.style.display = "none"; if(e.target === adminModal) adminModal.style.display = "none"; if(e.target === document.getElementById("teamProfileModal")) document.getElementById("teamProfileModal").style.display = "none"; };
+    
+    // Admin Auth
+    let adminLogged = false;
+    const adminLoginSection = document.getElementById("adminLoginSection");
+    const adminDashboardSection = document.getElementById("adminDashboardSection");
+    document.getElementById("adminLoginBtn").addEventListener("click", () => {
+        const user = document.getElementById("adminUser").value, pass = document.getElementById("adminPass").value;
+        if(user === "admin" && pass === "admin123") { adminLogged = true; adminLoginSection.style.display = "none"; adminDashboardSection.style.display = "block"; renderAdminTeamList(); updateDescSelect(); showFeedback("Admin access granted!"); }
+        else alert("Invalid credentials");
+    });
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => { adminLogged = false; adminLoginSection.style.display = "block"; adminDashboardSection.style.display = "none"; });
+    
+    document.getElementById("addTeamSubmitBtn").addEventListener("click", () => {
+        const name = document.getElementById("newTeamName").value, pool = document.getElementById("newTeamPool").value, kills = document.getElementById("newTeamKills").value, score = document.getElementById("newTeamScore").value, points = document.getElementById("newTeamPoints").value, logoFile = document.getElementById("newTeamLogoFile").files[0];
+        if(!name.trim()) { alert("Enter team name"); return; }
+        if(logoFile) { const reader = new FileReader(); reader.onload = (e) => { addNewTeam(name, pool, kills, score, points, e.target.result); document.getElementById("newTeamName").value = ""; document.getElementById("newTeamKills").value = ""; document.getElementById("newTeamScore").value = ""; document.getElementById("newTeamPoints").value = ""; document.getElementById("newTeamLogoFile").value = ""; showFeedback(`Team ${name} added!`); }; reader.readAsDataURL(logoFile); }
+        else { addNewTeam(name, pool, kills, score, points, null); document.getElementById("newTeamName").value = ""; document.getElementById("newTeamKills").value = ""; document.getElementById("newTeamScore").value = ""; document.getElementById("newTeamPoints").value = ""; showFeedback(`Team ${name} added!`); }
+    });
+    
+    document.getElementById("updateDescBtn").addEventListener("click", () => {
+        const selectedId = document.getElementById("descTeamSelect").value, newDesc = document.getElementById("teamDescription").value, team = teamsData.find(t => t.id === selectedId);
+        if(team && newDesc.trim()) { team.description = newDesc.trim(); saveToLocal(); showFeedback("Team description updated!"); document.getElementById("teamDescription").value = ""; }
+        else alert("Select a team and enter description");
+    });
+    
+    loadFromLocal();
+    renderPoolsAdvanced();
+</script>
+</body>
+</html>
